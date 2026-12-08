@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/aspnet:11.0.0-rc.2
+FROM mcr.microsoft.com/dotnet/aspnet:11.0.1
 ARG BUILD_SHA
 ENV GIT_SHA=$BUILD_SHA
 WORKDIR /app

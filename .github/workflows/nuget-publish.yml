@@ -66,7 +66,6 @@ jobs:
         if: inputs.artifact == ''
         with:
           dotnet-version: ${{ inputs.dotnet-version }}
-          dotnet-quality: preview
 
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         if: inputs.artifact == ''
