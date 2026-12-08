@@ -254,18 +254,18 @@ public static class SharedLiterals {
           }
         }
         @container (max-width: 34rem) {
-          .fb-row {
+          .filter-builder-row {
             flex-wrap: wrap;
           }
-          .fb-field, .fb-op {
+          .filter-builder-field, .filter-builder-op {
             flex: 1 1 calc(50% - 0.5rem);
           }
-          .fb-value {
+          .filter-builder-value {
             flex-basis: 100%;
           }
         }
         @media (prefers-reduced-motion: reduce) {
-          .fb-select, .fb-btn,
+          .filter-builder-select, .filter-builder-btn,
           .modal-card, .modal-card.wb-card, .wb-rail, .wb-main, .wb-drawer, .wb-drawer.wb-drawer-open, .wb-drawer-tab, .tooltip-floating, .popover, .toast, .cal-period, .cal-row, .suite-tool, .fab-bubble, .progress-fill, .caret, .mask, .menu, .menu.open, .drop-zone,
           .report-mark, .report-dim, .report-heat-cell, .report-builder-add, .report-builder-remove, .report-color-swatch, .report-card, .report-grid-cell,
           .diagram-tool, .diagram-node, .diagram-node-toggle,

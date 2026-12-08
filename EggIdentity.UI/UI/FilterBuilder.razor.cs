@@ -130,5 +130,5 @@ public sealed partial class FilterBuilder : ComponentBase {
         _ => "text",
     };
 
-    private static string Css(string baseClass, bool incomplete) => incomplete ? $"{baseClass} fb-incomplete" : baseClass;
+    private static string Css(string baseClass, bool incomplete) => incomplete ? $"{baseClass} filter-builder-incomplete" : baseClass;
 }

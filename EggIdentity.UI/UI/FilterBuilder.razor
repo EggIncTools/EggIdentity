@@ -1,6 +1,6 @@
 @using EggIdentity.Filters
 
-<div class="@(ReadOnly ? "fb fb-readonly" : "fb")" data-options-version="@OptionsVersion">
+<div class="@(ReadOnly ? "fb filter-builder-readonly" : "filter-builder")" data-options-version="@OptionsVersion">
     @for (var r = 0; r < CurrentDraft.Rows.Count; r++) {
         var rowIndex = r;
         var row = CurrentDraft.Rows[rowIndex];
@@ -8,7 +8,7 @@
             continue;
         }
         if (rowIndex > 0) {
-            <div class="fb-divider">@Labels.And</div>
+            <div class="filter-builder-divider">@Labels.And</div>
         }
         @for (var m = 0; m <= row.Or.Count; m++) {
             var member = m;
@@ -18,22 +18,22 @@
             }
             var field = Field(cond.Field);
             var problem = Problem(cond);
-            <div class="@(member > 0 ? "fb-row fb-or" : "fb-row")">
+            <div class="@(member > 0 ? "filter-builder-row filter-builder-or" : "filter-builder-row")">
                 @if (member > 0) {
-                    <span class="fb-chip">@Labels.Or</span>
+                    <span class="filter-builder-chip">@Labels.Or</span>
                 }
                 @if (ReadOnly) {
-                    <span class="fb-readonly-value">@(field?.Label ?? cond.Field)</span>
+                    <span class="filter-builder-readonly-value">@(field?.Label ?? cond.Field)</span>
                     @if (field is not null && IsBool(field)) {
-                        <span class="fb-is">@Labels.Is</span>
-                        <span class="fb-readonly-value">@cond.Op</span>
+                        <span class="filter-builder-is">@Labels.Is</span>
+                        <span class="filter-builder-readonly-value">@cond.Op</span>
                     } else if (field is not null) {
-                        <span class="fb-is">@OpLabel(field, cond.Op)</span>
-                        <span class="fb-readonly-value">@OptionLabel(field, cond.Value)</span>
+                        <span class="filter-builder-is">@OpLabel(field, cond.Op)</span>
+                        <span class="filter-builder-readonly-value">@OptionLabel(field, cond.Value)</span>
                     }
                 } else {
-                    <div class="fb-field">
-                        <select class="@Css("fb-select", FilterValidator.IsBlank(cond) && member > 0)" value="@cond.Field"
+                    <div class="filter-builder-field">
+                        <select class="@Css("filter-builder-select", FilterValidator.IsBlank(cond) && member > 0)" value="@cond.Field"
                                 @onchange="e => SetField(rowIndex, member, (string?)e.Value)">
                             <option value="">@Labels.Field</option>
                             @if (field is null && cond.Field.Length > 0) {
@@ -55,13 +55,13 @@
                         </select>
                     </div>
                     @if (field is not null) {
-                        <div class="fb-op">
+                        <div class="filter-builder-op">
                             @if (IsBool(field)) {
-                                <span class="fb-is">@Labels.Is</span>
+                                <span class="filter-builder-is">@Labels.Is</span>
                             } else {
                                 var ops = Ops(field);
                                 var op = OpOf(cond, field);
-                                <select class="@Css("fb-select", op.Length == 0)" value="@op" disabled="@(ops.Count == 1)"
+                                <select class="@Css("filter-builder-select", op.Length == 0)" value="@op" disabled="@(ops.Count == 1)"
                                         @onchange="e => SetOp(rowIndex, member, (string?)e.Value)">
                                     @if (op.Length == 0) {
                                         <option value="">@Labels.Select</option>
@@ -75,8 +75,8 @@
                             }
                         </div>
                         @if (IsBool(field)) {
-                            <div class="fb-value">
-                                <select class="fb-select" value="@cond.Op" @onchange="e => SetOp(rowIndex, member, (string?)e.Value)">
+                            <div class="filter-builder-value">
+                                <select class="filter-builder-select" value="@cond.Op" @onchange="e => SetOp(rowIndex, member, (string?)e.Value)">
                                     @foreach (var o in Ops(field)) {
                                         <option value="@o.Value">@o.Label</option>
                                     }
@@ -84,14 +84,14 @@
                             </div>
                         } else if (OpOf(cond, field).Length > 0) {
                             var missing = string.IsNullOrWhiteSpace(cond.Value);
-                            <div class="fb-value">
+                            <div class="filter-builder-value">
                                 @if (UsesEditor(field)) {
                                     @ValueEditor!(new FilterValueEditorContext(field, cond.Value, Options(field), missing, v => SetValue(rowIndex, member, v)))
                                 } else if (field.Kind == FilterValueKind.SearchableSelect) {
                                     <ComboBoxPicker Value="@cond.Value" Options="@Combo(field)" OptionTemplate="@ComboTemplate()" Placeholder="@Labels.ClickToSelect"
                                                     Class="@Css("", missing)" ValueChanged="v => SetValue(rowIndex, member, v)"/>
                                 } else if (field.Kind is FilterValueKind.Select or FilterValueKind.Set) {
-                                    <select class="@Css("fb-select", missing)" value="@cond.Value" @onchange="e => SetValue(rowIndex, member, (string?)e.Value)">
+                                    <select class="@Css("filter-builder-select", missing)" value="@cond.Value" @onchange="e => SetValue(rowIndex, member, (string?)e.Value)">
                                         <option value="">@Labels.Select</option>
                                         @if (!missing && !Options(field).Any(o => o.Value == cond.Value)) {
                                             <option value="@cond.Value">@cond.Value</option>
@@ -111,24 +111,24 @@
                                         }
                                     </select>
                                 } else {
-                                    <input class="@Css("fb-select", missing)" type="@InputType(field)"
+                                    <input class="@Css("filter-builder-select", missing)" type="@InputType(field)"
                                            @bind:get="cond.Value" @bind:set="v => SetValue(rowIndex, member, v)"/>
                                 }
                             </div>
                         }
                     }
                     @if (problem is not null) {
-                        <span class="fb-warn" title="@($"{Labels.Incomplete}: {problem}")" aria-label="@($"{Labels.Incomplete}: {problem}")">
+                        <span class="filter-builder-warn" title="@($"{Labels.Incomplete}: {problem}")" aria-label="@($"{Labels.Incomplete}: {problem}")">
                             <Icon Name="triangle-alert" Class="icon-sm"/>
                         </span>
                     }
                     @if (member == 0 && ShowOr(row)) {
-                        <button type="button" class="fb-btn fb-or-btn" title="@Labels.AddOrTooltip" disabled="@(!OrEnabled(row))"
+                        <button type="button" class="filter-builder-btn filter-builder-or-btn" title="@Labels.AddOrTooltip" disabled="@(!OrEnabled(row))"
                                 @onclick="() => AddOr(rowIndex)">@Labels.AddOr</button>
                     }
                     @if (member > 0 || !FilterValidator.IsBlank(cond)) {
                         var label = member == 0 ? Labels.RemoveAnd : Labels.RemoveOr;
-                        <button type="button" class="fb-btn fb-remove" title="@label" aria-label="@label" @onclick="() => Remove(rowIndex, member)">
+                        <button type="button" class="filter-builder-btn filter-builder-remove" title="@label" aria-label="@label" @onclick="() => Remove(rowIndex, member)">
                             <Icon Name="x" Class="icon-sm"/>
                         </button>
                     }
@@ -137,6 +137,6 @@
         }
     }
     @if (ChildContent is not null) {
-        <div class="fb-footer">@ChildContent</div>
+        <div class="filter-builder-footer">@ChildContent</div>
     }
 </div>
